@@ -26,7 +26,7 @@ await build({
   minify: false,
   sourcemap: false,
   legalComments: 'inline',
-  banner: { js: '/* Mail Tracker (personal). AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */' },
+  banner: { js: '/* Gmail Tracker. AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */' },
   logLevel: 'warning',
 });
 
@@ -35,4 +35,4 @@ copyFileSync(join(here, 'manifest.json'), join(out, 'manifest.json'));
 copyFileSync(join(here, '..', 'LICENSE'), join(out, 'LICENSE'));
 for (const s of [16, 32, 48, 128]) writeFileSync(join(out, 'icons', `icon${s}.png`), iconPng(s));
 const version = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')).version;
-console.log(`Built Mail Tracker ${version} into ${out}`);
+console.log(`Built Gmail Tracker ${version} into ${out}`);

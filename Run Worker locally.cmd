@@ -1,6 +1,6 @@
 @echo off
 rem Double-click to run the Worker on this computer only (for trying the extension). Close the window to stop.
-title Mail Tracker - local Worker
+title Gmail Tracker - local Worker
 cd /d "%~dp0"
 set "NODE=node"
 if exist "%~dp0tools\node\node.exe" set "NODE=%~dp0tools\node\node.exe"

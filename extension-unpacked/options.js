@@ -1,4 +1,4 @@
-/* Mail Tracker (personal). AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */
+/* Gmail Tracker. AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */
 "use strict";
 (() => {
   // extension/src/shared/urls.ts

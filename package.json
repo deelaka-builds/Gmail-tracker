@@ -1,9 +1,9 @@
 {
-  "name": "personal-gmail-mail-tracker",
+  "name": "gmail-tracker",
   "version": "2.0.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "Personal Gmail open/click tracker (Cloudflare Worker + MV3 extension), based on samrathreddy/mail-tracker (AGPL-3.0).",
+  "description": "Gmail open/click tracker (Cloudflare Worker + MV3 extension), based on samrathreddy/mail-tracker (AGPL-3.0).",
   "type": "module",
   "scripts": {
     "test:worker": "vitest run --config worker/vitest.config.ts",

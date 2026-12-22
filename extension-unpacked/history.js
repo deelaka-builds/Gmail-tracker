@@ -1,4 +1,4 @@
-/* Mail Tracker (personal). AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */
+/* Gmail Tracker. AGPL-3.0. Based on github.com/samrathreddy/mail-tracker by Samrath Reddy. Gmail selectors from gmail.js (MIT). */
 "use strict";
 (() => {
   // extension/src/shared/types.ts
@@ -133,7 +133,7 @@
       view.append(h("p", { class: "banner error" }, `Could not load this email's history: ${r.message}`));
       return;
     }
-    document.title = `${r.message.subject || "(no subject)"} \xB7 Mail Tracker`;
+    document.title = `${r.message.subject || "(no subject)"} \xB7 Gmail Tracker`;
     view.append(renderHistory(r.message, r.events, { dashboardUrl: r.dashboardUrl }));
   }
   void main();

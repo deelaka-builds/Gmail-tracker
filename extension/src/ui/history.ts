@@ -14,7 +14,7 @@ async function main() {
     view.append(h('p', { class: 'banner error' }, `Could not load this email's history: ${r.message}`));
     return;
   }
-  document.title = `${r.message.subject || '(no subject)'} · Mail Tracker`;
+  document.title = `${r.message.subject || '(no subject)'} · Gmail Tracker`;
   view.append(renderHistory(r.message, r.events, { dashboardUrl: r.dashboardUrl }));
 }
 void main();

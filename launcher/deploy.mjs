@@ -1,4 +1,4 @@
-// Mail Tracker deploy launcher. Started by "Deploy Worker.cmd" (double-click) or
+// Gmail Tracker deploy launcher. Started by "Deploy Worker.cmd" (double-click) or
 // "Run Worker locally.cmd". Everything it writes stays inside this folder.
 //
 //   node launcher/deploy.mjs            deploy to your Cloudflare account (opens a browser to sign in)
@@ -124,7 +124,7 @@ async function choosePassword() {
 // ---------------- dry run ----------------
 
 function dryRun() {
-  say('Mail Tracker deploy launcher: DRY RUN');
+  say('Gmail Tracker deploy launcher: DRY RUN');
   say('This shows what a real deploy does, and checks that the Worker bundles. It signs in to nothing and uploads nothing.');
   const plan = [
     ['1', 'Sign in to Cloudflare', 'wrangler login   (opens your browser; you click "Allow")'],
@@ -149,7 +149,7 @@ function dryRun() {
 // ---------------- local mode ----------------
 
 function localMode() {
-  say('Mail Tracker: running the Worker on this computer');
+  say('Gmail Tracker: running the Worker on this computer');
   const devVars = join(root, 'worker', '.dev.vars');
   if (!existsSync(devVars)) {
     writeFileSync(devVars, `DASHBOARD_PASSWORD=${randomSecret().slice(0, 20)}\nLINK_KEY=${randomSecret()}\nIP_SALT=${randomSecret()}\n`);
@@ -194,7 +194,7 @@ function localMode() {
 // ---------------- real deploy ----------------
 
 async function realDeploy() {
-  say('Mail Tracker: deploy your tracking Worker to Cloudflare (free plan)');
+  say('Gmail Tracker: deploy your tracking Worker to Cloudflare (free plan)');
   say('Everything happens in your own Cloudflare account. Close this window at any time to stop.');
 
   step(1, 'Signing in to Cloudflare…');

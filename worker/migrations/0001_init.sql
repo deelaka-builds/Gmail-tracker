@@ -1,4 +1,4 @@
--- Personal Gmail tracker schema (D1 / SQLite).
+-- Gmail Tracker schema (D1 / SQLite).
 -- Times are integer milliseconds since the epoch (UTC).
 
 CREATE TABLE IF NOT EXISTS messages (

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Mail Tracker (personal)",
-  "short_name": "Mail Tracker",
-  "description": "Personal Gmail open and click tracking through your own Cloudflare Worker. No branding added to emails.",
+  "name": "Gmail Tracker",
+  "short_name": "Gmail Tracker",
+  "description": "Gmail open and click tracking through your own Cloudflare Worker. No branding added to emails.",
   "version": "2.0.0",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "notifications", "alarms"],
@@ -14,7 +14,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Mail Tracker",
+    "default_title": "Gmail Tracker",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
   },
   "options_page": "options.html",

@@ -1,6 +1,6 @@
 @echo off
 rem Double-click to deploy the tracking Worker to your Cloudflare account.
-title Mail Tracker - deploy Worker
+title Gmail Tracker - deploy Worker
 cd /d "%~dp0"
 set "NODE=node"
 if exist "%~dp0tools\node\node.exe" set "NODE=%~dp0tools\node\node.exe"

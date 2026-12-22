@@ -117,7 +117,7 @@ function page(title: string, body: string, nonce: string): string {
 <title>${esc(title)}</title><style>${STYLE}</style></head><body>${body}${TIME_SCRIPT(nonce)}</body></html>`;
 }
 
-const HEADER = (sub: string) => `<header><span class="logo" aria-hidden="true">✓✓</span><h1>Mail Tracker</h1><span class="sub">${sub}</span></header>`;
+const HEADER = (sub: string) => `<header><span class="logo" aria-hidden="true">✓✓</span><h1>Gmail Tracker</h1><span class="sub">${sub}</span></header>`;
 
 /** Same wording as the extension: real events say what happened, others say what they were. */
 function chipLabel(kind: string, cls: string): string {
@@ -152,7 +152,7 @@ export function renderDashboard(
     )
     .join('');
   return page(
-    'Mail Tracker',
+    'Gmail Tracker',
     `${HEADER('Your tracked emails')}<main>
 <div class="stats"><div class="stat"><b>${rows.length}</b><span>Tracked emails</span></div><div class="stat"><b>${opened}</b><span>Opened</span></div><div class="stat"><b>${totalOpens}</b><span>Real opens</span></div><div class="stat"><b>${clicks}</b><span>Real clicks</span></div></div>
 <section class="card"><h2>Recent activity</h2>${act ? `<table><tbody>${act}</tbody></table>` : '<div class="empty">No activity yet.</div>'}</section>
@@ -184,7 +184,7 @@ export function renderDetail(
     )
     .join('');
   return page(
-    `${s.subject || '(no subject)'} · Mail Tracker`,
+    `${s.subject || '(no subject)'} · Gmail Tracker`,
     `${HEADER('<a href="/dashboard">All emails</a>')}<main>
 <section class="card"><h2>${TICK_HTML[tickState(s)]} ${esc(s.subject || '(no subject)')}</h2>
 <dl class="meta"><dt>To</dt><dd>${esc((s.recipients || []).map((r) => `${r.type === 'to' ? '' : r.type + ': '}${r.email}`).join(', ') || '—')}</dd>

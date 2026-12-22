@@ -1,140 +1,137 @@
-# Mail Tracker (personal)
+# Gmail Tracker
 
-Know when someone opens an email you send from Gmail, or clicks one of its links — hosted on your own free Cloudflare account with no branding or third-party tracking.
+Open and click tracking for email sent from Gmail. A Manifest V3 extension adds a 1x1 image and, optionally, redirect links to outgoing messages. A Cloudflare Worker records each request in D1 and classifies it. All data stays in the user's own Cloudflare account.
 
-- **✓** in Gmail means the email was sent. **✓✓** in blue means it was opened.
-- Browser notification for each real open or click.
-- Per-email history: every open and click, with time, device, and location.
-- Nothing visible is added to your emails: no logo, signature, or footer. The only addition is one invisible 1×1 image, plus tracked links when you switch link tracking on for that email.
-- All tracking data stays in your own free Cloudflare account and in your browser.
+Based on [samrathreddy/mail-tracker](https://github.com/samrathreddy/mail-tracker) (AGPL-3.0). See [NOTICE.md](NOTICE.md).
 
-There are two parts:
-- the **Worker**, a small web service in your Cloudflare account that records opens and clicks;
-- the **extension** for Brave or Chrome (Manifest V3), which adds tracking to Gmail.
+## Components
 
----
+| Path | Contents |
+|---|---|
+| `worker/` | Cloudflare Worker (TypeScript, D1): pixel, click redirect, API, dashboard |
+| `extension/` | Extension source (TypeScript, bundled with esbuild) |
+| `extension-unpacked/` | Built extension, loadable without a build step |
+| `launcher/` | Deploy and local-run script used by the `.cmd` files |
+| `tests/` | Playwright end-to-end suite and launcher tests |
 
-## Prerequisites
+## Requirements
 
-- [Node.js LTS](https://nodejs.org/) installed on your computer.
-- A free [Cloudflare](https://dash.cloudflare.com/) account.
-- **Brave** or **Chrome** (version 120 or newer).
+- Node.js (CI uses version 24)
+- Cloudflare account (free plan is sufficient)
+- Brave or Chrome 120 or later
 
-## Download
+## Setup
 
-- Click the green **Code** button on GitHub → **Download ZIP**, then extract the folder, **or**
-- Clone the repository with `git clone`.
+### Worker
 
----
+On Windows, run `Deploy Worker.cmd`. On other systems, run `node launcher/deploy.mjs`.
 
-## 1. Deploy the Worker to your Cloudflare account (once)
+The script installs dependencies, signs in with `wrangler login`, creates the `mail-tracker-db` D1 database, applies migrations, asks for a dashboard password of at least 12 characters, deploys the Worker and sets the `DASHBOARD_PASSWORD`, `LINK_KEY` and `IP_SALT` secrets. It prints the Worker URL and writes it to `Worker address.txt`. Running it again keeps existing data and keys.
 
-**On Windows:**
-1. Open the extracted folder and double-click **`Deploy Worker.cmd`**. A console window opens (the first run installs project dependencies automatically).
-2. Your browser opens on Cloudflare. Sign in (or create a free account) and click **Allow**.
-3. Go back to the console window. When asked, type a password for your tracker (at least 12 characters), press Enter, then type it again. Keep this password: the extension needs it.
-4. Wait until the window says **Done** and shows your Worker address, for example `https://mail-tracker.yourname.workers.dev`. The address is also saved locally in **`Worker address.txt`**.
-5. Press any key to close the window.
+`node launcher/deploy.mjs --dry-run` bundles the Worker without signing in. `node launcher/deploy.mjs --local` runs it at `http://127.0.0.1:8787` (`Run Worker locally.cmd` on Windows). A local Worker cannot receive opens from recipients.
 
-**On macOS or Linux:**
-Run `node launcher/deploy.mjs` from the project folder and follow the same prompts.
+### Extension
 
-If the launcher says your account needs a *workers.dev subdomain*:
-1. Open https://dash.cloudflare.com and click **Workers & Pages**.
-2. Choose a subdomain.
-3. Run the launcher again.
+1. Open `chrome://extensions` or `brave://extensions` and enable Developer mode.
+2. Click Load unpacked and select `extension-unpacked/`.
+3. On the settings page, enter the Worker URL and password, click Test connection, then Save.
+4. Reload any open Gmail tabs.
 
-Running the launcher again later is safe. It keeps your data and signing keys, and asks whether you want to change the password.
+## Usage
 
-## 2. Load the extension in Brave or Chrome (once)
+The compose window shows a tracking toggle next to Send. Tracking can be switched per email. Link tracking is off by default and is also set per email.
 
-1. Open **`brave://extensions`** (in Brave) or **`chrome://extensions`** (in Chrome).
-2. Switch on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the **`extension-unpacked`** folder inside this repository.
-4. The extension's **settings page** opens. Fill it in:
-   - **Worker address**: paste the address from step 1.
-   - **Password**: the password you chose.
-   - Click **Test connection**. It should say **Connected**.
-   - Click **Save**.
-5. Optional: click the puzzle-piece icon in your browser's toolbar and pin **Mail Tracker**.
-6. Reload any Gmail tab that was already open.
+Tracked messages show a mark in the Sent list and inside threads. Clicking a mark opens that message's event history.
 
-## 3. Use it
+| Mark | Meaning |
+|---|---|
+| ✓ | Sent, no real open yet |
+| ✓✓ (blue) | At least one real open |
+| ✓✓ (grey) | Only uncertain opens |
+| ◷ | Scheduled |
+| Dash | Sent in plain-text mode, not trackable |
 
-- **Compose an email as usual.** A **✓✓ Tracked** button appears next to **Send**.
-  - Click it to switch tracking off (or on) for this one email.
-  - **Links not tracked / Links tracked** switches link-click tracking for this email. It is off by default.
-- **In the Sent folder, and inside conversations,** each tracked email shows a mark:
-  - **✓** sent, not opened yet;
-  - **✓✓** (blue) opened;
-  - **✓✓** (grey) *possibly* opened: a mail proxy or Apple Mail's privacy prefetch fetched the image, which often happens without the person reading;
-  - **◷** scheduled;
-  - **–** sent in plain-text mode, which cannot be tracked.
-- **Click a mark** to see that email's full history. From there you can open it as a page, or in the dashboard.
-- **Click the Mail Tracker icon** in the toolbar to see:
-  - recent opens and clicks;
-  - any warnings, for example *Worker not answering* or *Gmail's page has changed*;
-  - a switch for the tracking default;
-  - a link to the dashboard.
-- **Dashboard:** open your Worker address followed by `/dashboard`, for example `https://mail-tracker.yourname.workers.dev/dashboard`. Your browser asks for a user name and a password: type anything as the user name, and your tracker password as the password.
+The dashboard is at `<worker-url>/dashboard` and uses HTTP Basic authentication with any username and the tracker password. The extension polls `/api/events` every 30 seconds and shows a browser notification for each real open or click.
 
-### What counts as an open
+## Classification
 
-Only **real** opens make the blue ✓✓ and send a notification. These do not count:
-- **you**: opening your own sent email in Gmail (also when it is quoted in a reply), opening from your own internet connection within an hour of sending, and emails you send to yourself;
-- **security scanners** that check links and images, such as Outlook Safe Links, Proofpoint, and Google's own servers: anything from the network of Google, Microsoft, Amazon, or another cloud or hosting provider, unless it is Gmail's image proxy fetching the image for a reader. Image fetches from Microsoft's network show as *possibly opened*: they can be an Outlook.com reader (through Microsoft's image proxy, which has no published signature) or a Safe Links scan;
-- **Apple Mail privacy prefetch and mail proxies**: these appear as *possibly opened*;
-- **anything that fetches the image within 2 minutes of sending**: mail servers and scanners do this right after delivery and cannot reliably be told from a person, so it shows as *possibly opened* ("arrived within moments of sending, likely an automated scan"). The tick turns blue at the next open after that window.
+Rules are applied in order. The first match decides the class. Only `real` events produce a blue mark or a notification.
 
-Each event in the history shows how it was classified and why.
+| Order | Condition | Class |
+|---|---|---|
+| 1 | HEAD request, missing user agent, or known bot user agent | bot |
+| 2 | Draft preview, sender's own Gmail view (within 20 s of the extension's signal), email addressed to self, or sender's IP within 60 min of sending | self |
+| 3 | Open less than 120 s after sending | proxy (uncertain) |
+| 4 | Email security vendor network | bot |
+| 5 | Microsoft network: image fetch / click | proxy (uncertain) / bot |
+| 6 | Other cloud or hosting network without the provider's own mail-proxy signature | bot |
+| 7 | Two or more different links within 5 s, or a click within 10 s of delivery | bot |
+| 8 | Bare `Mozilla/5.0` user agent, or Apple network with a non-browser user agent | apple_mpp (uncertain) |
+| 9 | GoogleImageProxy within 15 s of delivery, or Yahoo mail proxy | proxy (uncertain) |
+| 10 | Anything else | real |
 
-### Group emails
+A real open from a country, network and device not seen in earlier real opens of the same message is flagged as possibly forwarded. Stored events are re-classified once after a deploy that changes the rules.
 
-When one email goes to several people, everyone receives the same email with the same image. An open therefore means *someone in this group* opened it; the tracker cannot say who. A later open from a place not seen in its earlier real opens is shown as *another recipient or forwarded*.
+## Configuration
 
-## Try it locally without Cloudflare (optional)
+Variables go under `[vars]` in `worker/wrangler.toml`. Defaults below are for `PLAN = "free"`.
 
-Double-click **`Run Worker locally.cmd`** on Windows (or run `node launcher/deploy.mjs --local` on macOS/Linux). It runs the Worker locally and prints an address (`http://127.0.0.1:8787`) and a password to put in the extension settings. Only your computer can reach it, so recipients' opens are not recorded — it is for trying the extension. Close the window to stop it.
+| Variable | Default | Effect |
+|---|---|---|
+| `PLAN` | `free` | `paid` raises retention and rate limits |
+| `PIXEL_MODE` | `gif` | `empty` returns a zero-length body instead of a GIF |
+| `RETENTION_DAYS` | 365 | Events older than this are deleted daily |
+| `SENDER_IP_WINDOW_MINUTES` | 60 | Window in which the sender's IP counts as self |
+| `SELF_WINDOW_SECONDS` | 20 | Window around the extension's self-view signal |
+| `OPEN_SCAN_WINDOW_SECONDS` | 120 | Opens inside this window are uncertain; 0 disables |
+| `PREFETCH_WINDOW_SECONDS` | 15 | Gmail proxy fetches inside this window are uncertain |
+| `SCANNER_WINDOW_SECONDS` | 10 | Clicks inside this window are bot |
+| `BURST_WINDOW_SECONDS` | 5 | Multi-link click burst window |
+| `SETTLE_SECONDS` | 30 | Delay before an event is eligible for notification |
+| `IP_RATE_PER_MINUTE` | 60 | Per-IP recording limit |
+| `MAX_EVENTS_PER_MESSAGE_PER_HOUR` | 60 | Per-message recording limit |
 
-## Use your own domain later (optional)
+After editing, run the deploy script again. To use a custom domain, add it to the Worker in the Cloudflare dashboard and set it as the Tracking address in the extension settings. Earlier `workers.dev` URLs keep working.
 
-1. Add your domain to Cloudflare.
-2. In the Cloudflare dashboard, go to **Workers & Pages → mail-tracker → Settings → Domains & Routes** and add a custom domain, for example `track.yourdomain.com`.
-3. In the extension settings, put `https://track.yourdomain.com` in **Tracking address** and click **Save**.
+## Data stored
 
-Emails you sent before keep working: the old address stays live, and the extension still recognises it.
+| Location | Data |
+|---|---|
+| Extension storage | Settings, warnings, recent notifications |
+| Worker, per message | Subject, recipients, send time, tracked link URLs, random id |
+| Worker, per event | Time, user agent, device, country, network (ASN), HMAC of the IP address |
 
-## Privacy
+The extension does not read or transmit message bodies. Pixel URLs contain a random 128-bit id. Click URLs contain an AES-GCM sealed token. With link tracking on, link URLs are sent to the Worker while composing, before the message is sent. The Worker has no third-party services, analytics or webhooks.
 
-- **What the extension stores:** settings, a list of warnings, and recent notifications. These stay in your browser on your computer.
-- **What the extension sends to your Worker:** only the subject, recipients, send time, the links you chose to track, and ids. It never reads or sends the body text of your emails. When **Links tracked** is on, each link's address goes to your Worker while you write (so the tracked link is ready at Send), even if you then don't send the email.
-- **What your Worker stores:**
-  - for each email, those same fields;
-  - for each open or click: the time, browser and device, country and network, and a one-way HMAC hash of the IP address (never the address itself).
-- **Retention:** records older than 365 days are deleted automatically.
-- **Tracking addresses** contain only a random id (`/p/<random>.gif`, `/c/<sealed token>`). Recipients and their mail scanners can see these addresses, so they never contain an email address, a name, or a subject.
+## Tests
 
-## Limits worth knowing
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck | `npm run typecheck` | Pass |
+| Worker, on workerd via `@cloudflare/vitest-plugin` | `npm run test:worker` | 88 / 88 |
+| Extension unit, happy-dom | `npm run test:ext` | 53 / 53 |
+| Launcher | `node --test tests/launcher/launcher.test.mjs` | Pass (CI) |
+| End-to-end, Playwright against a Gmail stand-in page | `npm run test:e2e` | Not run in CI |
 
-- **Gmail caches images.** Whether a second open by the same person reaches the Worker depends on Gmail. The Worker asks Gmail not to cache the image, but this is not guaranteed.
-- **Gmail UI language:** detecting *Schedule send*, *Plain text mode*, and *Undo* relies on Gmail's English labels.
-- **If Gmail changes its page,** the popup shows *Gmail's page has changed*. Emails still send normally; tracking may stop until the extension is updated.
-- **If your Worker is down,** emails still send normally, untracked, and the popup lists them.
-- **Changing the Worker's timings** (for example the one-hour "your own connection" window, `SENDER_IP_WINDOW_MINUTES`): edit `worker/wrangler.toml`, add a line under `[vars]` such as `SENDER_IP_WINDOW_MINUTES = "30"` (other variable names are listed in the file's comments), save, and run the deploy launcher again.
+CI (`.github/workflows/ci.yml`) runs every suite except end-to-end on each push to `main`. `npm run build:ext` rebuilds `extension-unpacked/`. Classification fixtures in `worker/test/fixtures/recorded-headers.json` are reconstructed from published sources, not captured traffic.
 
-## For developers
+## Limitations
 
-```bash
-npm install
-npm run typecheck        # TypeScript check for Worker + extension
-npm run test:worker      # Worker tests on Cloudflare's local runtime
-npm run test:ext         # Extension unit tests
-npm run test:e2e         # Playwright: unpacked extension + Gmail stand-in + local Worker
-node --test tests/launcher/launcher.test.mjs
-npm run build:ext        # Rebuild extension-unpacked/
-```
+- Gmail can serve a cached copy of the image, so repeat opens by the same reader may not reach the Worker. Neither `PIXEL_MODE` setting has been confirmed to force a re-fetch.
+- Mail clients that block images record no open.
+- A recipient who opens within 120 s of sending is recorded as uncertain.
+- Outlook.com opens from Microsoft's network are recorded as uncertain because Microsoft publishes no proxy signature.
+- Apple Mail Privacy Protection prefetches cannot be told apart from reads and are recorded as uncertain.
+- One message carries one pixel, so opens of group emails cannot be attributed to a recipient.
+- Forwarding between Gmail users is not detectable, since all Gmail proxy fetches come from Google's network.
+- A recipient's Gmail open within 20 s of the sender viewing the same thread can be recorded as self.
+- Detection of Schedule send, Plain text mode and Undo depends on Gmail's English UI labels.
+- Gmail selectors come from gmail.js 1.1.17 and are tested against a stand-in page, not live Gmail. A Gmail markup change can stop tracking. The popup shows a warning when selectors stop matching.
+- A send whose compose window stays open more than 4 s with no Gmail dialog is not recorded as sent.
+- If the Worker is unreachable, the email is sent untracked and listed in the popup.
+- Notifications arrive up to about one minute after an event (30 s settle delay plus 30 s polling).
+- Only Brave and Chrome are supported. The `.cmd` launchers are Windows-only, and `launcher/deploy.mjs` has only been run on Windows.
 
-## Licence
+## License
 
-GNU Affero General Public License v3.0 — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).  
-Based on [mail-tracker](https://github.com/samrathreddy/mail-tracker) by Samrath Reddy.
+AGPL-3.0. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

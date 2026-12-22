@@ -1,4 +1,4 @@
-// Personal Gmail tracker Worker.
+// Gmail Tracker Worker.
 // Based on samrathreddy/mail-tracker (AGPL-3.0, https://github.com/samrathreddy/mail-tracker); rewritten.
 //
 // Public (no password): GET/HEAD /p/<id>.gif (pixel), GET/HEAD /c/<token> (click redirect), GET /health
@@ -68,7 +68,7 @@ function authFailure(result: AuthResult, html: boolean): Response {
   }
   if (result === 'locked') return json({ error: 'too_many_attempts', message: 'Too many wrong passwords. Wait 10 minutes.' }, 429);
   const headers: Record<string, string> = html
-    ? { 'WWW-Authenticate': 'Basic realm="Mail Tracker", charset="UTF-8"', 'Content-Type': 'text/plain' }
+    ? { 'WWW-Authenticate': 'Basic realm="Gmail Tracker", charset="UTF-8"', 'Content-Type': 'text/plain' }
     : JSON_HEADERS;
   const body = html ? 'Password required' : JSON.stringify({ error: result === 'missing' ? 'password_required' : 'wrong_password' });
   return new Response(body, { status: 401, headers });
