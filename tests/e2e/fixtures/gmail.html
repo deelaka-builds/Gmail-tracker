@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inbox - me@example.com - Gmail</title>
+<!-- Test stand-in for Gmail. Uses the DOM structure that gmail.js 1.1.17 documents for live Gmail
+     (compose div.M9/div.AD, div[name=to] chips, input[name=subjectbox], div.T-I.T-I-atl send button,
+     toast .b8.UC .vh with #link_undo/#link_vsm, list rows tr.zA, conversation div.adn / div.a3s / span.g3)
+     and Gmail's behaviour: body serialised at Send, compose removed, undo window, schedule send,
+     plain-text mode, drafts, inline reply/forward, pop-out, images shown through Google's image proxy. -->
+<style>
+body{font:14px Arial,sans-serif;margin:0;color:#202124}
+.nav{width:200px;float:left;padding:8px}
+.nav a{display:block;padding:6px 12px;color:#202124;text-decoration:none}
+[role=main]{margin-left:220px;padding:8px;min-height:400px}
+.T-I{display:inline-block;padding:6px 14px;border-radius:16px;background:#0b57d0;color:#fff;cursor:pointer;user-select:none}
+.T-I.hG{padding:6px 6px;margin-left:1px}
+.composes{position:fixed;right:16px;bottom:0;display:flex;gap:12px;align-items:flex-end}
+.nH.Hd{width:520px;background:#fff;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.popout .nH.Hd{width:auto;position:static}
+.popout .composes{position:static}
+.hdr{background:#f2f6fc;padding:8px;display:flex;justify-content:space-between}
+.aH9{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #eee;padding:4px}
+.afV{background:#e8eaed;border-radius:10px;padding:2px 8px}
+input[name=subjectbox]{width:100%;border:0;border-bottom:1px solid #eee;padding:6px;box-sizing:border-box}
+.Am{min-height:120px;padding:8px;outline:none}
+tr.btC td{padding:6px;vertical-align:middle}
+.b8{position:fixed;left:16px;bottom:16px;background:#323232;color:#fff;padding:10px 16px;border-radius:4px;display:none}
+.b8.show{display:block}
+.b8 a, .b8 span[role=link]{color:#8ab4f8;margin-left:12px;cursor:pointer}
+[role=menu],[role=dialog].sched{position:fixed;background:#fff;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:8px 0;z-index:10;bottom:120px;right:80px}
+[role=menuitem],[role=menuitemcheckbox]{display:block;padding:6px 16px;cursor:pointer;white-space:pre-line}
+[role=menuitemcheckbox][aria-checked=true]::before{content:"✓ "}
+table.F{width:100%;border-collapse:collapse}
+tr.zA td{padding:6px;border-bottom:1px solid #eee;cursor:pointer}
+.adn{border-bottom:1px solid #eee;padding:8px}
+.AO{margin-top:12px}
+.alert{position:fixed;top:40%;left:40%;background:#fff;border:1px solid #333;padding:16px}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="T-I T-I-KE L3" role="button" id="composeBtn" tabindex="0">Compose</div>
+  <a href="#inbox">Inbox</a><a href="#sent">Sent</a><a href="#drafts">Drafts</a>
+</div>
+<div role="main" id="main"></div>
+<div class="composes" id="composes"></div>
+<div class="b8 UC" id="toastWrap"><div class="vh" id="toast"></div></div>
+<script src="/__fake-gmail.js"></script>
+</body>
+</html>

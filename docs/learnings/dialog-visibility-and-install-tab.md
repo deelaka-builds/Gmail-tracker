@@ -1,0 +1,4 @@
+Summary: test a Gmail dialog's visibility with getClientRects plus computed visibility and opacity, not offsetParent. Also, in Playwright, close an extension's first-install tab before the tests open their own tabs.
+
+- Gmail's modals are `position: fixed`. `offsetParent` is always null for fixed elements, so a check based on it treats every dialog as hidden. `getClientRects()` is non-empty even for `visibility:hidden` and `opacity:0`, so also read `getComputedStyle`.
+- `chrome.runtime.openOptionsPage()` on install can take over a tab that a test has just opened ("navigation interrupted by another navigation"). When Playwright fires the `page` event, the new tab is still `about:blank`, so a URL filter on that event never matches and waits for its full timeout. Poll `context.pages()` for a few seconds instead (`tests/e2e/helpers.ts`, the `sw` fixture).

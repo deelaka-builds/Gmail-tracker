@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mail Tracker settings</title><link rel="stylesheet" href="page.css"><link rel="stylesheet" href="options.css"></head>
+<body>
+<main>
+  <header><span class="logo" aria-hidden="true">✓✓</span><h1>Mail Tracker settings</h1></header>
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>Your Worker</h2>
+      <p class="muted small">The address the deploy launcher printed, and the password you chose there.</p>
+      <label class="field" id="f-workerUrl"><span>Worker address</span><input name="workerUrl" type="url" placeholder="https://mail-tracker.yourname.workers.dev" autocomplete="off" spellcheck="false"><em class="err"></em></label>
+      <label class="field" id="f-password"><span>Password</span><input name="password" type="password" autocomplete="off"><em class="err"></em></label>
+      <div class="row"><button type="button" id="test">Test connection</button><span id="testResult" class="small" role="status"></span></div>
+    </section>
+    <section class="card">
+      <h2>Defaults</h2>
+      <label class="switch"><span>Track new emails<br><span class="muted small">You can still switch it off for one email next to Send.</span></span><input type="checkbox" name="trackByDefault"></label>
+      <label class="switch"><span>Track link clicks in new emails<br><span class="muted small">Off by default. Links are routed through your Worker when on.</span></span><input type="checkbox" name="trackClicksByDefault"></label>
+      <label class="switch"><span>Notify me of opens and clicks</span><input type="checkbox" name="notifications"></label>
+      <label class="switch"><span>Also notify for uncertain opens<br><span class="muted small">Mail proxies and Apple Mail privacy prefetch: often not a person.</span></span><input type="checkbox" name="notifyUncertain"></label>
+    </section>
+    <section class="card">
+      <h2>Tracking address</h2>
+      <p class="muted small">The address that appears in tracking images and tracked links. Leave empty to use the Worker address. Set it to your own domain after adding that domain to the Worker in Cloudflare; older emails keep working.</p>
+      <label class="field" id="f-trackingBase"><span>Tracking address</span><input name="trackingBase" type="url" placeholder="Same as the Worker address" autocomplete="off" spellcheck="false"><em class="err"></em></label>
+      <p class="muted small" id="pastHosts"></p>
+    </section>
+    <div class="savebar"><span id="saved" class="small muted" role="status"></span><button type="submit" class="primary">Save</button></div>
+  </form>
+  <p class="muted small credit">Based on <a href="https://github.com/samrathreddy/mail-tracker" target="_blank" rel="noopener noreferrer">mail-tracker</a> by Samrath Reddy. AGPL-3.0.</p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

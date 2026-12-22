@@ -1,0 +1,23 @@
+node_modules/
+.npm-cache/
+.playwright-browsers/
+.wrangler/
+.xdg/
+.tmp/
+.env
+.env.*
+.dev.vars
+worker/.dev.vars
+worker/wrangler.deploy.toml
+Worker address.txt
+evidence/
+test-results/
+playwright-report/
+coverage/
+references/
+dist/
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db

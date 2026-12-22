@@ -1,0 +1,23 @@
+# Local development / test configuration. The deploy launcher (launcher/deploy.mjs) writes
+# wrangler.deploy.toml with the real D1 database id for your Cloudflare account.
+name = "mail-tracker"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-tracker-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"] # daily retention clean-up (1 of the 5 free-plan cron triggers)
+
+[vars]
+PLAN = "free"           # scaling profile: "free" stays inside Cloudflare's free plan, "paid" lifts the caps
+PIXEL_MODE = "gif"      # "gif" = valid 1x1 GIF + no-cache headers; "empty" = zero Content-Length
+# Optional overrides (defaults come from PLAN): RETENTION_DAYS, SELF_WINDOW_SECONDS,
+# SENDER_IP_WINDOW_MINUTES, PREFETCH_WINDOW_SECONDS, OPEN_SCAN_WINDOW_SECONDS, SCANNER_WINDOW_SECONDS, BURST_WINDOW_SECONDS,
+# DEDUP_SECONDS, SETTLE_SECONDS, IP_RATE_PER_MINUTE, MAX_EVENTS_PER_MESSAGE_PER_HOUR
+# Secrets (never in this file): DASHBOARD_PASSWORD, LINK_KEY, IP_SALT

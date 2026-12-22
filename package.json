@@ -1,0 +1,26 @@
+{
+  "name": "personal-gmail-mail-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Personal Gmail open/click tracker (Cloudflare Worker + MV3 extension), based on samrathreddy/mail-tracker (AGPL-3.0).",
+  "type": "module",
+  "scripts": {
+    "test:worker": "vitest run --config worker/vitest.config.ts",
+    "test:ext": "vitest run --config extension/vitest.config.ts",
+    "build:ext": "node extension/build.mjs",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "typecheck": "tsc -p worker/tsconfig.json --noEmit && tsc -p extension/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@playwright/test": "1.66.1",
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "0.28.2",
+    "happy-dom": "^20.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0",
+    "wrangler": "4.176.0"
+  }
+}

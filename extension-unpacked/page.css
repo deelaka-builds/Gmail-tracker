@@ -1,0 +1,35 @@
+/* Extension pages (popup, settings, history): Gmail / Brave menu look, one accent colour. */
+:root{--fg:#1f1f1f;--muted:#5e5e5e;--line:#e3e3e3;--bg:#fff;--bg2:#f8fafd;--accent:#0b57d0;--accent-bg:#d3e3fd;--on-accent:#fff;--warn:#b3261e;--warn-bg:#fce8e6;--hover:rgba(31,31,31,.06);--focus:#0b57d0;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--fg:#e3e3e3;--muted:#a8abaf;--line:#444746;--bg:#1f1f1f;--bg2:#282a2c;--accent:#a8c7fa;--accent-bg:#0842a0;--on-accent:#062e6f;--warn:#f2b8b5;--warn-bg:#601410;--hover:rgba(227,227,227,.08);--focus:#a8c7fa}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1{font-size:22px;font-weight:400;margin:0}
+h2{font-size:16px;font-weight:500;margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+button,.btn{font:500 14px/1 inherit;font-family:inherit;border-radius:20px;height:40px;padding:0 24px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+button:hover,.btn:hover{background:var(--hover)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{filter:brightness(1.08)}
+button.icon{height:36px;width:36px;padding:0;border:0;border-radius:50%;color:var(--muted);font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+button[disabled]{opacity:.6;cursor:default}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px}
+.banner.error{background:var(--warn-bg);color:var(--warn)}
+.banner.warn{background:var(--accent-bg);color:var(--fg)}
+.banner.info{background:var(--bg2);color:var(--fg)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;border:2px solid var(--muted);background:var(--bg2);position:relative;flex:none;cursor:pointer;margin:0;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:all .15s}
+.switch input:checked{background:var(--accent);border-color:var(--accent)}
+.switch input:checked::after{left:22px;top:2px;width:24px;height:24px;background:var(--on-accent)}
+.field{display:block;margin:16px 0}
+.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;height:48px;padding:0 14px;border:1px solid var(--muted);border-radius:4px;background:var(--bg);color:var(--fg);font:16px inherit;font-family:inherit}
+.field input:focus{outline:none;border:2px solid var(--accent);padding:0 13px}
+.field .err{display:block;color:var(--warn);font-size:12px;margin-top:4px}
+.field.bad input{border-color:var(--warn)}
+.tick{font-weight:700;letter-spacing:-2px;font-size:12px;color:var(--muted)}
+.tick.mt-real{color:var(--accent)}

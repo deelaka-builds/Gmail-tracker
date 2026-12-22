@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mail Tracker</title><link rel="stylesheet" href="page.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">✓✓</span><span>Mail Tracker</span></div>
+  <div class="actions">
+    <button class="icon" id="refresh" title="Check for new opens now" aria-label="Check for new opens now">⟳</button>
+    <button class="icon" id="settings" title="Settings" aria-label="Settings">⚙</button>
+  </div>
+</header>
+<div id="warnings"></div>
+<label class="switch default"><span>Track new emails</span><input type="checkbox" id="trackDefault"></label>
+<h2 class="section">Recent activity</h2>
+<ul id="activity" class="list" aria-live="polite"><li class="empty muted">Loading…</li></ul>
+<footer><a href="#" id="dashboard">Open dashboard</a><span class="muted small" id="polled"></span></footer>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+html,body{background:var(--bg2)}
+body{min-height:100vh}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.logo{color:var(--accent);font-weight:700;letter-spacing:-3px;font-size:18px}
+.card{background:var(--bg);border-radius:16px;padding:20px 24px;margin:0 0 16px;border:1px solid var(--line)}
+.card p{margin:0 0 4px}
+.row{display:flex;align-items:center;gap:12px}
+#testResult.ok{color:var(--accent)}
+#testResult.bad{color:var(--warn)}
+.switch + .switch{border-top:1px solid var(--line)}
+.savebar{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:4px 0 12px}
+.credit{text-align:center;margin-top:24px}

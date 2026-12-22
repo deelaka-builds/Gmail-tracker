@@ -1,0 +1,165 @@
+{
+  "_about": "Request headers and Cloudflare request.cf properties for each fetcher, reconstructed from published captures. offsetMs is the time of the request after the email was sent. Sources are listed per case.",
+  "cases": [
+    {
+      "name": "gmail_normal_open",
+      "kind": "open", "offsetMs": 600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)", "CF-Connecting-IP": "66.249.84.10" },
+      "cf": { "asn": 15169, "asOrganization": "Google LLC", "country": "US" },
+      "expected": "real",
+      "source": "UA: outsolvi.com/blog/gmail-image-proxy-deep-dive-2026 (2026-09) quoting gophish; Gmail fetches on view: Google Workspace Admin Help (image URL proxy allowlist)"
+    },
+    {
+      "name": "gmail_proxy_fetch_at_delivery",
+      "kind": "open", "offsetMs": 3000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)", "CF-Connecting-IP": "66.102.8.40" },
+      "cf": { "asn": 15169, "asOrganization": "Google LLC", "country": "US" },
+      "expected": "proxy",
+      "source": "driphue.com/blog/gmail-image-caching-dynamic-emails (2026-02-26): 'When an email is delivered, Gmail proxy fetches all images'"
+    },
+    {
+      "name": "yahoo_mail_proxy",
+      "kind": "open", "offsetMs": 300000, "method": "GET",
+      "headers": { "User-Agent": "YahooMailProxy; https://senders.yahooinc.com/mail-proxy-servers", "CF-Connecting-IP": "98.138.12.7" },
+      "cf": { "asn": 36647, "asOrganization": "Oath Holdings Inc.", "country": "US" },
+      "expected": "proxy",
+      "source": "senders.yahooinc.com/mail-proxy-servers (read 2026-12): official UA and IP ranges"
+    },
+    {
+      "name": "yahoo_mail_proxy_legacy_ua",
+      "kind": "open", "offsetMs": 300000, "method": "GET",
+      "headers": { "User-Agent": "YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html", "CF-Connecting-IP": "67.195.1.20" },
+      "cf": { "asn": 36647, "asOrganization": "Oath Holdings Inc.", "country": "US" },
+      "expected": "proxy",
+      "source": "promptwatch.com/bots/yahoo-mail-proxy (Cloudflare bot directory UA)"
+    },
+    {
+      "name": "apple_mpp_akamai_relay",
+      "kind": "open", "offsetMs": 300000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "172.225.10.47" },
+      "cf": { "asn": 36183, "asOrganization": "Akamai Technologies, Inc.", "country": "US" },
+      "expected": "apple_mpp",
+      "source": "help.socketlabs.com/docs/identifying-apple-mpp-opens-in-notification-api-events: UserAgent 'Mozilla/5.0', ClientIp 172.225.10.47"
+    },
+    {
+      "name": "apple_mpp_cloudflare_relay",
+      "kind": "open", "offsetMs": 480000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "104.28.125.9" },
+      "cf": { "asn": 13335, "asOrganization": "Cloudflare, Inc.", "country": "GB" },
+      "expected": "apple_mpp",
+      "source": "products.zetaglobal.com Liveclicker AMPP page: User-Agent 'Mozilla/5.0', Client-Ip 104.28.125.9"
+    },
+    {
+      "name": "outlook_safelinks_click_scan",
+      "kind": "click", "offsetMs": 4000, "method": "GET", "link": "https://example.com/pricing",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "40.94.29.11" },
+      "cf": { "asn": 8075, "asOrganization": "Microsoft Corporation", "country": "US" },
+      "expected": "bot",
+      "source": "github.com/mautic/mautic/issues/16263 (2026-06-14): SafeLinks fetch every link at delivery from Microsoft datacentres with ordinary browser UAs"
+    },
+    {
+      "name": "outlook_microsoft_network_image_fetch",
+      "kind": "open", "offsetMs": 1800000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "52.96.88.5" },
+      "cf": { "asn": 8075, "asOrganization": "Microsoft Corporation", "country": "IE" },
+      "expected": "proxy",
+      "source": "omnivery.com/resources/non-human-interactions (Safe Links / Defender scanning during mail flow); Outlook.com proxies images (support.microsoft.com 'External image protection in Outlook.com'; blog.goolara.com 2014-03-06). Microsoft publishes no signature for that proxy, so a Microsoft-network image fetch may be a reader or a scan: uncertain"
+    },
+    {
+      "name": "proofpoint_url_defense_click",
+      "kind": "click", "offsetMs": 7000, "method": "GET", "link": "https://example.com/a",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36", "CF-Connecting-IP": "148.163.149.30" },
+      "cf": { "asn": 22843, "asOrganization": "Proofpoint, Inc.", "country": "US" },
+      "expected": "bot",
+      "source": "mautic/mautic#16263 (Proofpoint hits with desktop Chrome UA); mailtester.com/blog/proofpoint-url-defense-bot-clicks-filter"
+    },
+    {
+      "name": "aws_datacenter_fetch",
+      "kind": "open", "offsetMs": 600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "CF-Connecting-IP": "3.91.20.5" },
+      "cf": { "asn": 16509, "asOrganization": "Amazon.com, Inc.", "country": "US" },
+      "expected": "bot",
+      "source": "mautic/mautic#16263: scanners use 'a rotating pool of datacenter IPs'; reddit r/SaaS 'small set of datacenter IPs within seconds of delivery'"
+    },
+    {
+      "name": "click_seconds_after_delivery_residential",
+      "kind": "click", "offsetMs": 3000, "method": "GET", "link": "https://example.com/b",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "203.0.113.77" },
+      "cf": { "asn": 64500, "asOrganization": "Example Broadband", "country": "GB" },
+      "expected": "bot",
+      "source": "4thoughtmarketing.com/articles/email-bot-clicks ('ignoring clicks that land within seconds of delivery'); Mautic BotRatioHelper < 2 s"
+    },
+    {
+      "name": "python_requests_bot",
+      "kind": "open", "offsetMs": 120000, "method": "GET",
+      "headers": { "User-Agent": "python-requests/2.32.3", "CF-Connecting-IP": "198.51.100.3" },
+      "cf": { "asn": 64501, "asOrganization": "Example Hosting", "country": "DE" },
+      "expected": "bot",
+      "source": "Generic automated-client UA (OpenPanel bot list, github.com/openpanel-dev/openpanel bots.ts)"
+    },
+    {
+      "name": "head_request_probe",
+      "kind": "open", "offsetMs": 120000, "method": "HEAD",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "198.51.100.4" },
+      "cf": { "asn": 64502, "asOrganization": "Example ISP", "country": "GB" },
+      "expected": "bot",
+      "source": "A HEAD request downloads no image: no person sees anything"
+    },
+    {
+      "name": "outlook_desktop_real_open",
+      "kind": "open", "offsetMs": 3600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/4.0 (compatible; ms-office; MSOffice 16)", "CF-Connecting-IP": "203.0.113.90" },
+      "cf": { "asn": 64503, "asOrganization": "Example Broadband", "country": "GB" },
+      "expected": "real",
+      "source": "Outlook desktop UA (the original project wrongly listed /ms-office/ as a bot)"
+    },
+    {
+      "name": "iphone_mail_real_open_without_mpp",
+      "kind": "open", "offsetMs": 5400000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148", "CF-Connecting-IP": "203.0.113.91" },
+      "cf": { "asn": 64504, "asOrganization": "Example Mobile", "country": "GB" },
+      "expected": "real",
+      "source": "Zeta AMPP page contrasts the bare MPP UA with this normal iPhone Mail UA"
+    },
+    {
+      "name": "google_network_chrome_14s_after_send",
+      "kind": "open", "offsetMs": 14000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "74.125.210.15" },
+      "cf": { "asn": 15169, "asOrganization": "Google LLC", "country": "US" },
+      "expected": "proxy",
+      "source": "Early delivery-time fetch from Google LLC (AS15169) with a desktop Chrome UA 14 s after sending: any open within 120 s of sending is classified as uncertain (arrived_within_moments)"
+    },
+    {
+      "name": "google_network_chrome_hours_after_send",
+      "kind": "open", "offsetMs": 10800000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "74.125.210.16" },
+      "cf": { "asn": 15169, "asOrganization": "Google LLC", "country": "US" },
+      "expected": "bot",
+      "source": "The same fetcher hours later: the rule is the network without a proxy signature, not the time since sending"
+    },
+    {
+      "name": "google_cloud_chrome_fetch",
+      "kind": "open", "offsetMs": 600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "34.120.10.10" },
+      "cf": { "asn": 396982, "asOrganization": "Google Cloud", "country": "US" },
+      "expected": "bot",
+      "source": "AS396982 GOOGLE-CLOUD-PLATFORM, Google LLC (RIPE/ARIN RDAP, 2026-12-19); asOrganization example 'Google Cloud' from developers.cloudflare.com/workers/runtime-apis/request"
+    },
+    {
+      "name": "gmail_proxy_ua_from_aws_is_not_genuine",
+      "kind": "open", "offsetMs": 600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)", "CF-Connecting-IP": "3.91.20.6" },
+      "cf": { "asn": 16509, "asOrganization": "Amazon.com, Inc.", "country": "US" },
+      "expected": "bot",
+      "source": "A proxy signature only counts from its own provider's network; AS16509 AMAZON-02 (RDAP, 2026-12-19)"
+    },
+    {
+      "name": "google_fiber_home_chrome_open",
+      "kind": "open", "offsetMs": 600000, "method": "GET",
+      "headers": { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "CF-Connecting-IP": "136.32.10.10" },
+      "cf": { "asn": 16591, "asOrganization": "Google Fiber Inc.", "country": "US" },
+      "expected": "real",
+      "source": "AS16591 GOOGLE-FIBER, Google Fiber Inc. (RDAP, 2026-12-19) is home broadband, not Google's cloud: it stays real"
+    }
+  ]
+}
